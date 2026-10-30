@@ -1,1937 +1,1903 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
-  <meta name="description" content="Discover forex trading books at FXBOOKSTORE.">
-
-  <title>FXBOOKSTORE | Forex Book Library</title>
-
-  <style>
-    :root {
-      --bg: #090909;
-      --surface: #151515;
-      --surface2: #202020;
-      --gold: #d8ad55;
-      --gold-light: #f3d48a;
-      --text: #f5f5f5;
-      --muted: #a6a6a6;
-      --border: #303030;
-      --danger: #ff7373;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.5;
-    }
-
-    button,
-    input,
-    select {
-      font: inherit;
-    }
-
-    button,
-    a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .announcement {
-      padding: 9px 12px;
-      background: #050505;
-      border-bottom: 1px solid var(--border);
-      text-align: center;
-      font-size: 11px;
-      color: var(--gold-light);
-      letter-spacing: 1px;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(9, 9, 9, 0.96);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-    }
-
-    .header-inner {
-      max-width: 1200px;
-      min-height: 72px;
-      margin: auto;
-      padding: 12px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .logo {
-      color: var(--gold);
-      font-size: 23px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      white-space: nowrap;
-    }
-
-    .logo span {
-      color: white;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      font-size: 13px;
-    }
-
-    nav a:hover {
-      color: var(--gold);
-    }
-
-    .cart-button,
-    .primary-button {
-      padding: 10px 14px;
-      color: #111;
-      background: var(--gold);
-      border: 0;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-
-    .cart-button:hover,
-    .primary-button:hover {
-      background: var(--gold-light);
-    }
-
-    .hero {
-      max-width: 1200px;
-      margin: auto;
-      padding: 60px 20px 45px;
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 35px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 6px 12px;
-      border: 1px solid #5d4925;
-      border-radius: 20px;
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-
-    .hero h1 {
-      margin: 20px 0;
-      font-size: clamp(35px, 6vw, 64px);
-      line-height: 1.08;
-    }
-
-    .hero h1 span {
-      color: var(--gold);
-    }
-
-    .hero p {
-      max-width: 580px;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 25px;
-    }
-
-    .secondary-button {
-      display: inline-block;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    .secondary-button:hover {
-      color: var(--gold);
-      border-color: var(--gold);
-    }
-
-    .hero-card {
-      min-height: 260px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      border: 1px solid #514124;
-      border-radius: 18px;
-      background:
-        radial-gradient(circle at top right, #46371b, transparent 65%),
-        var(--surface);
-    }
-
-    .hero-symbol {
-      color: var(--gold);
-      font-size: 60px;
-    }
-
-    .hero-card p {
-      font-size: 13px;
-    }
-
-    .stats {
-      max-width: 1160px;
-      margin: 0 auto 25px;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .stat {
-      padding: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      text-align: center;
-    }
-
-    .stat strong {
-      display: block;
-      color: var(--gold);
-      font-size: 22px;
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .section {
-      max-width: 1200px;
-      margin: auto;
-      padding: 30px 20px 55px;
-    }
-
-    .section-heading {
-      margin-bottom: 22px;
-    }
-
-    .section-heading h2 {
-      margin: 0;
-      font-size: clamp(26px, 4vw, 35px);
-    }
-
-    .section-heading p {
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .toolbar {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 180px;
-      gap: 12px;
-      margin-bottom: 15px;
-    }
-
-    .search-input,
-    .sort-select {
-      width: 100%;
-      min-width: 0;
-      padding: 13px;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      outline: none;
-    }
-
-    .search-input:focus,
-    .sort-select:focus {
-      border-color: var(--gold);
-    }
-
-    .categories {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 4px 0 16px;
-    }
-
-    .category-button {
-      flex-shrink: 0;
-      padding: 8px 13px;
-      color: #ddd;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      font-size: 12px;
-    }
-
-    .category-button.active {
-      color: #111;
-      background: var(--gold);
-      border-color: var(--gold);
-    }
-
-    .result-line {
-      margin-bottom: 15px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .book-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 17px;
-    }
-
-    .book-card {
-      min-width: 0;
-      overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .book-card:hover {
-      transform: translateY(-3px);
-      border-color: #80642f;
-    }
-
-    .book-cover {
-      height: 220px;
-      overflow: hidden;
-      background: #202020;
-    }
-
-    .book-cover img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .cover-placeholder {
-      width: 100%;
-      height: 100%;
-      padding: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      text-align: center;
-      background:
-        radial-gradient(circle at top, #4c3a1d, transparent 65%),
-        linear-gradient(145deg, #252525, #090909);
-    }
-
-    .cover-placeholder .icon {
-      margin-bottom: 12px;
-      color: var(--gold);
-      font-size: 40px;
-    }
-
-    .cover-placeholder strong {
-      overflow-wrap: anywhere;
-      font-size: 13px;
-    }
-
-    .cover-placeholder small {
-      margin-top: 12px;
-      color: var(--gold);
-      letter-spacing: 2px;
-    }
-
-    .book-info {
-      padding: 12px;
-    }
-
-    .book-category {
-      color: var(--gold);
-      font-size: 10px;
-      font-weight: bold;
-      text-transform: uppercase;
-    }
-
-    .book-title {
-      min-height: 40px;
-      margin: 7px 0;
-      font-size: 13px;
-      line-height: 1.4;
-      overflow-wrap: anywhere;
-    }
-
-    .book-description {
-      min-height: 32px;
-      margin-bottom: 10px;
-      color: var(--muted);
-      font-size: 11px;
-      overflow-wrap: anywhere;
-    }
-
-    .book-price {
-      margin-bottom: 12px;
-      color: var(--gold-light);
-      font-size: 16px;
-      font-weight: 900;
-    }
-
-    .book-actions {
-      display: grid;
-      gap: 8px;
-    }
-
-    .book-actions button {
-      width: 100%;
-      padding: 9px 6px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    .buy-button {
-      color: #111;
-      background: var(--gold);
-      border: 0;
-    }
-
-    .add-button {
-      color: var(--text);
-      background: transparent;
-      border: 1px solid var(--border);
-    }
-
-    .add-button:hover {
-      border-color: var(--gold);
-    }
-
-    .message-box {
-      margin: 20px 0;
-      padding: 20px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      text-align: center;
-    }
-
-    .message-box.error {
-      color: #ffaaaa;
-      border-color: #713030;
-    }
-
-    .banner-section {
-      max-width: 1160px;
-      margin: auto;
-      padding: 0 20px;
-    }
-
-    .banner {
-      display: none;
-      overflow: hidden;
-      margin-bottom: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    .banner img {
-      width: 100%;
-      max-height: 230px;
-      object-fit: cover;
-    }
-
-    .banner-title {
-      padding: 12px;
-      color: var(--gold);
-      font-weight: bold;
-    }
-
-    .community {
-      border-top: 1px solid var(--border);
-      background: #101010;
-    }
-
-    .social-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .social-link {
-      display: inline-block;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
-    }
-
-    .social-link:hover {
-      color: var(--gold);
-      border-color: var(--gold);
-    }
-
-    footer {
-      padding: 32px 20px;
-      color: var(--muted);
-      text-align: center;
-      font-size: 12px;
-    }
-
-    footer .logo {
-      display: inline-block;
-      margin-bottom: 10px;
-    }
-
-    /* MODALS */
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 15px;
-      background: rgba(0, 0, 0, 0.83);
-    }
-
-    .modal.open {
-      display: flex;
-    }
-
-    .modal-content {
-      width: 100%;
-      max-width: 520px;
-      max-height: 92vh;
-      overflow-y: auto;
-      padding: 22px;
-      background: #151515;
-      border: 1px solid #5a4828;
-      border-radius: 15px;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .modal-header h2 {
-      margin-top: 0;
-      font-size: 22px;
-    }
-
-    .close-button {
-      width: 35px;
-      height: 35px;
-      flex-shrink: 0;
-      color: white;
-      background: #292929;
-      border: 0;
-      border-radius: 50%;
-      font-size: 22px;
-    }
-
-    .selected-book {
-      margin: 12px 0 20px;
-      padding: 14px;
-      background: #202020;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-    }
-
-    .selected-book strong {
-      display: block;
-      margin-bottom: 5px;
-    }
-
-    .selected-book span {
-      color: var(--gold-light);
-      font-weight: bold;
-    }
-
-    .payment-options {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin: 15px 0;
-    }
-
-    .payment-card {
-      min-width: 0;
-      padding: 15px;
-      background: #202020;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    .payment-card h3 {
-      margin-top: 0;
-      color: var(--gold);
-      font-size: 16px;
-    }
-
-    .account-number {
-      padding: 10px;
-      margin: 10px 0;
-      color: white;
-      background: #090909;
-      border: 1px dashed #68532e;
-      border-radius: 7px;
-      font-size: 14px;
-      font-weight: bold;
-      overflow-wrap: anywhere;
-    }
-
-    .copy-button {
-      width: 100%;
-      padding: 9px 5px;
-      color: #111;
-      background: var(--gold);
-      border: 0;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: bold;
-    }
-
-    .small-note {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    .modal-actions {
-      display: grid;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .modal-actions button,
-    .modal-actions a {
-      display: block;
-      width: 100%;
-      padding: 12px;
-      border-radius: 8px;
-      text-align: center;
-      font-weight: bold;
-    }
-
-    .telegram-button {
-      color: #111;
-      background: var(--gold);
-      border: 0;
-    }
-
-    .continue-button {
-      color: white;
-      background: transparent;
-      border: 1px solid var(--border);
-    }
-
-    .cart-list {
-      padding: 0;
-      list-style: none;
-    }
-
-    .cart-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .cart-item-title {
-      font-size: 13px;
-      overflow-wrap: anywhere;
-    }
-
-    .cart-item-price {
-      color: var(--gold-light);
-      font-size: 12px;
-    }
-
-    .remove-button {
-      padding: 5px;
-      color: var(--danger);
-      background: transparent;
-      border: 0;
-    }
-
-    .cart-total {
-      display: flex;
-      justify-content: space-between;
-      padding: 18px 0;
-      font-size: 17px;
-      font-weight: bold;
-    }
-
-    @media (max-width: 1000px) {
-      .book-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 700px) {
-      .header-inner {
-        padding: 12px;
-      }
-
-      .logo {
-        font-size: 18px;
-      }
-
-      nav {
-        gap: 8px;
-      }
-
-      nav a {
-        display: none;
-      }
-
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 38px;
-      }
-
-      .hero-card {
-        min-height: 190px;
-      }
-
-      .book-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-
-      .book-cover {
-        height: 215px;
-      }
-
-      .book-info {
-        padding: 10px;
-      }
-
-      .toolbar {
-        grid-template-columns: 1fr;
-      }
-
-      .payment-options {
-        grid-template-columns: 1fr;
-      }
-
-      .stats {
-        padding: 0 12px;
-        gap: 8px;
-      }
-
-      .stat {
-        padding: 12px 5px;
-      }
-
-      .stat strong {
-        font-size: 18px;
-      }
-
-      .stat span {
-        font-size: 9px;
-      }
-    }
-
-    @media (max-width: 360px) {
-      .book-cover {
-        height: 175px;
-      }
-
-      .cart-button {
-        padding: 8px;
-        font-size: 11px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>FXBOOKSTORE</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+    --bg:#101010;
+    --card:#191919;
+    --gold:#d6ad51;
+    --gold2:#f2d58b;
+    --text:#fff;
+    --muted:#aaa;
+    --border:#303030;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+}
+
+button,input,select,textarea {font:inherit;}
+button {cursor:pointer;}
+
+header {
+    background:#151515;
+    border-bottom:1px solid var(--border);
+    padding:15px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.logo {
+    font-size:23px;
+    font-weight:900;
+    color:var(--gold);
+    letter-spacing:1px;
+}
+
+.logo span {color:white;}
+
+.header-actions {display:flex;gap:8px;}
+
+.header-btn {
+    padding:9px 13px;
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    border-radius:7px;
+    font-size:12px;
+}
+
+.banner-area {padding:15px 5%;}
+
+.banner-card {
+    width:100%;
+    height:105px;
+    border-radius:12px;
+    overflow:hidden;
+    background:linear-gradient(120deg,#292014,#111);
+    border:1px solid #493b20;
+}
+
+.banner-card img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.banner-card a {display:block;width:100%;height:100%;}
+
+.container {
+    max-width:1250px;
+    margin:auto;
+    padding:15px 5%;
+}
+
+.section-title {
+    color:var(--gold);
+    font-size:20px;
+    margin:12px 0 15px;
+}
+
+.filters {
+    display:flex;
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.filters input,.filters select {
+    width:100%;
+    min-width:0;
+    background:#1c1c1c;
+    color:white;
+    border:1px solid var(--border);
+    padding:11px;
+    border-radius:8px;
+    outline:none;
+}
+
+.books-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+}
+
+.book-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:11px;
+    overflow:hidden;
+    min-width:0;
+    transition:.2s;
+}
+
+.book-card:hover {
+    border-color:var(--gold);
+    transform:translateY(-3px);
+}
+
+.book-cover {
+    width:100%;
+    aspect-ratio:3/4;
+    background:#222;
+    overflow:hidden;
+}
+
+.book-cover img {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+}
+
+.book-placeholder {
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:9px;
+    color:var(--gold);
+    font-size:38px;
+    text-align:center;
+    padding:10px;
+}
+
+.book-placeholder span {
+    color:#aaa;
+    font-size:11px;
+    overflow-wrap:anywhere;
+}
+
+.book-info {padding:11px;}
+
+.book-info h3 {
+    font-size:13px;
+    line-height:1.4;
+    margin-bottom:7px;
+    min-height:37px;
+    overflow-wrap:anywhere;
+}
+
+.book-category {
+    color:var(--muted);
+    font-size:11px;
+    margin-bottom:8px;
+}
+
+.book-price {
+    color:var(--gold);
+    font-size:15px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.buy-btn {
+    background:var(--gold);
+    color:#111;
+    border:none;
+    border-radius:7px;
+    width:100%;
+    padding:10px 5px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.empty-message {
+    text-align:center;
+    color:var(--muted);
+    padding:40px 10px;
+    grid-column:1/-1;
+}
+
+footer {
+    margin-top:40px;
+    background:#151515;
+    padding:25px 5%;
+    border-top:1px solid var(--border);
+    text-align:center;
+}
+
+footer p {
+    color:var(--muted);
+    font-size:12px;
+    margin:7px;
+}
+
+.social-links {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+    margin:15px 0;
+}
+
+.social-links a {
+    color:var(--gold);
+    font-size:12px;
+    text-decoration:none;
+}
+
+/* MODALS */
+
+.modal {
+    display:none;
+    position:fixed;
+    z-index:1000;
+    inset:0;
+    background:rgba(0,0,0,.88);
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+    overflow-y:auto;
+}
+
+.modal.active {display:flex;}
+
+.modal-box {
+    width:100%;
+    max-width:440px;
+    background:#1a1a1a;
+    border:1px solid #4b3b20;
+    border-radius:15px;
+    padding:20px;
+    max-height:92vh;
+    overflow-y:auto;
+}
+
+.modal-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.modal-header h2 {
+    color:var(--gold);
+    font-size:19px;
+}
+
+.close-btn {
+    background:none;
+    border:none;
+    color:white;
+    font-size:26px;
+}
+
+.form-input {
+    width:100%;
+    padding:12px;
+    margin:7px 0 12px;
+    background:#252525;
+    color:white;
+    border:1px solid var(--border);
+    border-radius:7px;
+    outline:none;
+}
+
+.form-label {
+    display:block;
+    font-size:12px;
+    color:#bbb;
+    margin-top:8px;
+}
+
+.primary-btn {
+    background:var(--gold);
+    color:#111;
+    border:none;
+    border-radius:7px;
+    width:100%;
+    padding:12px;
+    font-weight:bold;
+    margin-top:8px;
+}
+
+.secondary-btn {
+    background:#292929;
+    color:white;
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:10px;
+    width:100%;
+    margin-top:8px;
+}
+
+.status-message {
+    color:var(--gold);
+    font-size:12px;
+    margin-top:10px;
+    overflow-wrap:anywhere;
+}
+
+/* UPDATED PAYMENT DESIGN */
+
+.payment-box {
+    max-width:460px;
+    padding:0;
+    overflow:hidden;
+    background:#151515;
+    border:1px solid #59451f;
+}
+
+.payment-hero {
+    position:relative;
+    text-align:center;
+    padding:27px 18px 22px;
+    background:radial-gradient(circle at top,#403116 0%,#211b10 45%,#151515 100%);
+    border-bottom:1px solid #47371d;
+}
+
+.payment-close {
+    position:absolute;
+    right:17px;
+    top:12px;
+    font-size:28px;
+}
+
+.payment-icon {
+    width:58px;
+    height:58px;
+    margin:0 auto 12px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+    color:var(--gold2);
+    background:#332819;
+}
+
+.payment-hero h2 {
+    color:var(--gold2);
+    font-size:23px;
+    margin-bottom:7px;
+}
+
+.payment-hero p {
+    color:#bbb;
+    font-size:12px;
+    line-height:1.6;
+}
+
+.payment-content {padding:19px;}
+
+.payment-product {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    background:#222;
+    border:1px solid #39332a;
+    border-radius:10px;
+    padding:12px;
+    margin-bottom:18px;
+}
+
+.payment-product img {
+    width:65px;
+    height:85px;
+    object-fit:contain;
+    background:#111;
+    border-radius:6px;
+    flex-shrink:0;
+}
+
+.payment-product-info {min-width:0;}
+
+.payment-product small {
+    color:#999;
+    font-size:10px;
+}
+
+.payment-product h3 {
+    font-size:14px;
+    margin:6px 0;
+    overflow-wrap:anywhere;
+}
+
+.payment-product strong {
+    color:var(--gold);
+    font-size:18px;
+}
+
+.payment-label {
+    color:#aaa;
+    font-size:12px;
+    margin-bottom:10px;
+}
+
+.pay-method {
+    border:1px solid #393939;
+    background:#202020;
+    border-radius:10px;
+    margin-bottom:11px;
+    overflow:hidden;
+    transition:.2s;
+}
+
+.pay-method.selected {border-color:var(--gold);}
+
+.pay-method-head {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    width:100%;
+    background:none;
+    border:none;
+    color:white;
+    padding:15px;
+    text-align:left;
+}
+
+.pay-left {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.pay-symbol {
+    width:39px;
+    height:39px;
+    border-radius:9px;
+    background:#332b1c;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    font-size:13px;
+}
+
+.pay-name {font-weight:bold;font-size:13px;}
+
+.pay-description {
+    color:#999;
+    font-size:10px;
+    margin-top:4px;
+}
+
+.pay-arrow {color:var(--gold);font-size:18px;}
+
+.pay-details {
+    display:none;
+    padding:0 15px 15px;
+}
+
+.pay-details.show {display:block;}
+
+.account-box {
+    background:#111;
+    border:1px dashed #67512c;
+    border-radius:8px;
+    padding:13px;
+}
+
+.account-box small {
+    color:#999;
+    font-size:10px;
+}
+
+.account-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    margin-top:8px;
+}
+
+.account-row strong {
+    color:var(--gold2);
+    font-size:14px;
+    overflow-wrap:anywhere;
+}
+
+.copy-btn {
+    border:1px solid var(--gold);
+    color:var(--gold);
+    background:transparent;
+    padding:7px 10px;
+    border-radius:6px;
+    font-size:10px;
+    flex-shrink:0;
+}
+
+.copy-btn:active {background:var(--gold);color:#111;}
+
+.copy-message {
+    min-height:14px;
+    color:#5dd69a;
+    font-size:11px;
+    margin-top:8px;
+}
+
+.payment-instructions {
+    margin:16px 0;
+    padding:13px;
+    background:#1d1d1d;
+    border-radius:9px;
+}
+
+.payment-instructions h4 {
+    color:var(--gold);
+    font-size:12px;
+    margin-bottom:9px;
+}
+
+.payment-instructions p {
+    color:#aaa;
+    font-size:11px;
+    line-height:1.8;
+}
+
+.proof-btn {
+    display:block;
+    background:linear-gradient(110deg,#229ed9,#1475ac);
+    color:white;
+    text-decoration:none;
+    text-align:center;
+    padding:14px;
+    border-radius:9px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.support-link {
+    display:block;
+    text-align:center;
+    color:var(--gold);
+    font-size:11px;
+    text-decoration:none;
+    margin-top:14px;
+}
+
+.payment-security {
+    text-align:center;
+    font-size:10px;
+    color:#777;
+    padding:13px 0 0;
+}
+
+/* ADMIN */
+
+.admin-panel {
+    display:none;
+    background:#141414;
+    border-top:1px solid var(--gold);
+    padding:20px 5%;
+}
+
+.admin-panel.active {display:block;}
+
+.admin-tabs {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:20px;
+}
+
+.admin-tabs button {
+    background:#252525;
+    color:white;
+    border:1px solid var(--border);
+    padding:10px 14px;
+    border-radius:7px;
+    font-size:12px;
+}
+
+.admin-section {
+    display:none;
+    max-width:650px;
+}
+
+.admin-section.active {display:block;}
+
+.admin-section h3 {
+    color:var(--gold);
+    margin-bottom:14px;
+}
+
+.admin-item {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    background:#222;
+    border:1px solid var(--border);
+    padding:11px;
+    border-radius:7px;
+    margin:8px 0;
+    font-size:12px;
+}
+
+.admin-item-info {
+    min-width:0;
+    overflow-wrap:anywhere;
+}
+
+.admin-actions {display:flex;gap:6px;flex-shrink:0;}
+
+.edit-btn {
+    background:#b48a36;
+    color:#111;
+    border:none;
+    border-radius:5px;
+    padding:8px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.delete-btn {
+    background:#a52b2b;
+    color:white;
+    border:none;
+    border-radius:5px;
+    padding:8px;
+    font-size:11px;
+}
+
+.admin-image {
+    width:42px;
+    height:55px;
+    object-fit:cover;
+    border-radius:4px;
+    background:#333;
+}
+
+@media(min-width:768px) {
+    .books-grid {
+        grid-template-columns:repeat(4,minmax(0,1fr));
+        gap:20px;
+    }
+    .book-info h3 {font-size:15px;}
+    .banner-card {height:130px;}
+}
+
+@media(max-width:400px) {
+    .books-grid {gap:9px;}
+    .book-info {padding:8px;}
+    .book-info h3 {font-size:12px;}
+    .payment-content {padding:13px;}
+}
+</style>
 </head>
 
 <body>
-  <div class="announcement">
-    FXBOOKSTORE — YOUR JOURNEY TO BETTER TRADING KNOWLEDGE
-  </div>
 
-  <header>
-    <div class="header-inner">
-      <a class="logo" href="#home">FX<span>BOOKSTORE</span></a>
-
-      <nav>
-        <a href="#home">Home</a>
-        <a href="#books">Books</a>
-
-        <button class="cart-button" id="openCartButton" type="button">
-          🛒 Cart (<span id="cartCount">0</span>)
-        </button>
-      </nav>
+<header>
+    <div class="logo">FX<span>BOOKSTORE</span></div>
+    <div class="header-actions">
+        <button class="header-btn" onclick="openAdminLogin()">ADMIN</button>
+        <button class="header-btn" onclick="openPayment(null)">PAYMENT</button>
     </div>
-  </header>
+</header>
 
-  <main>
-    <section class="hero" id="home">
-      <div>
-        <span class="eyebrow">THE TRADER'S LIBRARY</span>
+<section class="banner-area">
+    <div id="bannerContainer"></div>
+</section>
 
-        <h1>
-          Build Your Trading Knowledge.<br>
-          <span>One Book at a Time.</span>
-        </h1>
+<main class="container">
+    <h2 class="section-title">Trading Books</h2>
 
-        <p>
-          Explore forex books about technical analysis, trading
-          psychology, risk management, price action, and more.
-          Learn at your own pace and keep improving.
-        </p>
+    <div class="filters">
+        <input type="search" id="searchInput"
+               placeholder="Search books..."
+               oninput="renderBooks()">
 
-        <div class="hero-actions">
-          <a class="primary-button" href="#books">Explore Books →</a>
-
-          <a class="secondary-button"
-             href="https://t.me/fxbookstore"
-             target="_blank"
-             rel="noopener noreferrer">
-            Join Our Telegram
-          </a>
-        </div>
-      </div>
-
-      <div class="hero-card">
-        <div class="hero-symbol">₿</div>
-        <h2>Learn. Analyze. Improve.</h2>
-        <p>
-          Your online library for studying the financial markets
-          and developing your trading knowledge.
-        </p>
-      </div>
-    </section>
-
-    <section class="stats">
-      <div class="stat">
-        <strong id="bookCount">—</strong>
-        <span>BOOKS AVAILABLE</span>
-      </div>
-
-      <div class="stat">
-        <strong>ETB</strong>
-        <span>LOCAL PAYMENT</span>
-      </div>
-
-      <div class="stat">
-        <strong>24/7</strong>
-        <span>ONLINE CATALOG</span>
-      </div>
-    </section>
-
-    <div class="banner-section" id="bannerSection"></div>
-
-    <section class="section" id="books">
-      <div class="section-heading">
-        <h2>Explore Our Library</h2>
-        <p>Find the books that match your trading interests.</p>
-      </div>
-
-      <div class="toolbar">
-        <input
-          class="search-input"
-          id="searchInput"
-          type="search"
-          placeholder="Search books or topics..."
-          aria-label="Search books"
-        >
-
-        <select class="sort-select" id="sortSelect" aria-label="Sort books">
-          <option value="newest">Newest first</option>
-          <option value="title">Title: A–Z</option>
-          <option value="price-low">Price: Low to high</option>
-          <option value="price-high">Price: High to low</option>
+        <select id="categoryFilter" onchange="renderBooks()">
+            <option value="">All Categories</option>
+            <option>ICT / SMC</option>
+            <option>Price Action</option>
+            <option>Psychology</option>
+            <option>Liquidity</option>
+            <option>Amharic</option>
+            <option>Other</option>
         </select>
-      </div>
-
-      <div class="categories" id="categories"></div>
-
-      <p class="result-line" id="resultLine">Loading books...</p>
-
-      <div class="book-grid" id="bookGrid"></div>
-
-      <div class="message-box" id="statusMessage">
-        Connecting to FXBOOKSTORE...
-      </div>
-    </section>
-
-    <section class="community">
-      <div class="section">
-        <div class="section-heading">
-          <h2>Join Our Community</h2>
-          <p>Follow us for new books and store updates.</p>
-        </div>
-
-        <div class="social-grid">
-          <a class="social-link"
-             href="https://t.me/fxbookstore"
-             target="_blank"
-             rel="noopener noreferrer">
-            Telegram Channel
-          </a>
-
-          <a class="social-link"
-             href="https://t.me/fxbookstorechat"
-             target="_blank"
-             rel="noopener noreferrer">
-            Telegram Community
-          </a>
-
-          <a class="social-link"
-             href="https://www.tiktok.com/@fxbookstore"
-             target="_blank"
-             rel="noopener noreferrer">
-            TikTok
-          </a>
-
-          <a class="social-link"
-             href="https://youtube.com/@fxbookstore"
-             target="_blank"
-             rel="noopener noreferrer">
-            YouTube
-          </a>
-
-          <a class="social-link"
-             href="https://t.me/forexbooklibrarysupport"
-             target="_blank"
-             rel="noopener noreferrer">
-            Customer Support
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <a class="logo" href="#home">FXBOOKSTORE</a>
-    <p>Learn more. Trade thoughtfully. Keep improving.</p>
-    <p>© <span id="currentYear"></span> FXBOOKSTORE</p>
-  </footer>
-
-  <!-- PAYMENT MODAL: ACCOUNTS ONLY APPEAR AFTER BUY NOW -->
-
-  <div class="modal"
-       id="paymentModal"
-       role="dialog"
-       aria-modal="true"
-       aria-labelledby="paymentTitle">
-
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 id="paymentTitle">Complete Your Payment</h2>
-
-        <button class="close-button"
-                id="closePaymentButton"
-                type="button"
-                aria-label="Close payment window">×</button>
-      </div>
-
-      <div class="selected-book" id="selectedBookDetails"></div>
-
-      <p><strong>Choose a payment method:</strong></p>
-
-      <div class="payment-options">
-        <div class="payment-card">
-          <h3>📱 TeleBirr</h3>
-          <div class="account-number" id="modalTelebirr"></div>
-
-          <button class="copy-button"
-                  type="button"
-                  id="copyTelebirr">
-            Copy TeleBirr Number
-          </button>
-        </div>
-
-        <div class="payment-card">
-          <h3>🏦 CBE</h3>
-          <div class="account-number" id="modalCBE"></div>
-
-          <button class="copy-button"
-                  type="button"
-                  id="copyCBE">
-            Copy CBE Account
-          </button>
-        </div>
-      </div>
-
-      <p class="small-note">
-        After making your payment, send a screenshot of your payment
-        receipt to our support team. Include the book name and order
-        amount. Your order will be confirmed after the payment is checked.
-      </p>
-
-      <div class="modal-actions">
-        <a class="telegram-button"
-           id="sendProofButton"
-           href="https://t.me/forexbooklibrarysupport"
-           target="_blank"
-           rel="noopener noreferrer">
-          📸 Send Payment Screenshot to Support
-        </a>
-
-        <button class="continue-button"
-                id="closePaymentButtonBottom"
-                type="button">
-          Cancel
-        </button>
-      </div>
     </div>
-  </div>
 
-  <!-- CART MODAL -->
-
-  <div class="modal"
-       id="cartModal"
-       role="dialog"
-       aria-modal="true"
-       aria-labelledby="cartTitle">
-
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 id="cartTitle">Your Shopping Cart</h2>
-
-        <button class="close-button"
-                id="closeCartButton"
-                type="button"
-                aria-label="Close cart">×</button>
-      </div>
-
-      <ul class="cart-list" id="cartList"></ul>
-
-      <div class="cart-total">
-        <span>Total</span>
-        <span id="cartTotal">ETB 0.00</span>
-      </div>
-
-      <div class="modal-actions">
-        <button class="telegram-button"
-                id="cartCheckoutButton"
-                type="button">
-          Continue to Payment
-        </button>
-
-        <button class="continue-button"
-                id="continueShoppingButton"
-                type="button">
-          Continue Shopping
-        </button>
-      </div>
-
-      <p class="small-note">
-        Payment accounts appear only after you proceed to payment.
-        Payments must be verified by the support team.
-      </p>
+    <div class="books-grid" id="booksGrid">
+        <p class="empty-message">Loading books...</p>
     </div>
-  </div>
+</main>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- PAYMENT MODAL -->
 
-  <script>
-    "use strict";
+<div class="modal" id="paymentModal">
+    <div class="modal-box payment-box">
 
-    /* ================= SUPABASE CONFIG ================= */
+        <div class="payment-hero">
+            <button class="close-btn payment-close"
+                onclick="closeModal('paymentModal')">×</button>
 
-    const SUPABASE_URL =
-      "https://mhgckebonepjcijlzyao.supabase.co";
+            <div class="payment-icon">✦</div>
+            <h2>Secure Payment</h2>
+            <p>Complete your payment using your preferred method.</p>
+        </div>
 
-    const SUPABASE_KEY =
-      "sb_publishable_D-iA1Y-_GpaZKWRjn3XvwQ_fC4D29Kp";
+        <div class="payment-content">
 
-    const STORAGE_BUCKET = "fxbookstore-images";
+            <div class="payment-product" id="paymentBookInfo"
+                 style="display:none;"></div>
 
-    const TELEBIRR_DEFAULT = "0952819016";
-    const CBE_DEFAULT = "1000652843453";
+            <p class="payment-label">CHOOSE PAYMENT METHOD</p>
 
-    const TELEGRAM_SUPPORT =
-      "https://t.me/forexbooklibrarysupport";
+            <div class="pay-method" id="telebirrMethod">
+                <button class="pay-method-head"
+                    onclick="togglePayment('telebirrDetails','telebirrMethod')">
 
-    const TELEGRAM_PAYMENT_PROOF =
-      "https://t.me/fxbookstorepaymentproof";
+                    <div class="pay-left">
+                        <div class="pay-symbol">T</div>
+                        <div>
+                            <div class="pay-name">TeleBirr</div>
+                            <div class="pay-description">Mobile money payment</div>
+                        </div>
+                    </div>
+                    <span class="pay-arrow">⌄</span>
+                </button>
 
-    const TELEGRAM_ORDER_CHAT =
-      "https://t.me/fxbookstorechat";
+                <div class="pay-details" id="telebirrDetails">
+                    <div class="account-box">
+                        <small>TELEBIRR ACCOUNT NUMBER</small>
+                        <div class="account-row">
+                            <strong id="telebirrNumber">Not configured</strong>
+                            <button class="copy-btn"
+                                onclick="copyText('telebirrNumber','telebirrCopyMessage')">
+                                COPY
+                            </button>
+                        </div>
+                        <div class="copy-message" id="telebirrCopyMessage"></div>
+                    </div>
+                </div>
+            </div>
 
-    const GITHUB_BASE =
-      "https://bereketkarl3-collab.github.io/forexbooklibrary/";
+            <div class="pay-method" id="cbeMethod">
+                <button class="pay-method-head"
+                    onclick="togglePayment('cbeDetails','cbeMethod')">
 
-    const MAX_BOOKS = 100;
+                    <div class="pay-left">
+                        <div class="pay-symbol">CBE</div>
+                        <div>
+                            <div class="pay-name">Commercial Bank of Ethiopia</div>
+                            <div class="pay-description">Bank transfer</div>
+                        </div>
+                    </div>
+                    <span class="pay-arrow">⌄</span>
+                </button>
 
-    /* ================= APPLICATION STATE ================= */
+                <div class="pay-details" id="cbeDetails">
+                    <div class="account-box">
+                        <small>CBE ACCOUNT NUMBER</small>
+                        <div class="account-row">
+                            <strong id="cbeNumber">Not configured</strong>
+                            <button class="copy-btn"
+                                onclick="copyText('cbeNumber','cbeCopyMessage')">
+                                COPY
+                            </button>
+                        </div>
+                        <div class="copy-message" id="cbeCopyMessage"></div>
+                    </div>
+                </div>
+            </div>
 
-    let supabaseClient = null;
-    let allBooks = [];
-    let activeCategory = "all";
-    let cart = [];
-    let storeSettings = {};
-    let currentPaymentBooks = [];
+            <div class="payment-instructions">
+                <h4>HOW TO COMPLETE YOUR ORDER</h4>
+                <p>
+                    01. Select your payment method.<br>
+                    02. Copy the account number.<br>
+                    03. Complete your bank or mobile payment.<br>
+                    04. Send your payment screenshot for verification.
+                </p>
+            </div>
 
-    /* ================= HELPERS ================= */
+            <a id="proofLink" class="proof-btn"
+               href="https://t.me/fxbookstorepaymentproof"
+               target="_blank" rel="noopener">
+                SEND PAYMENT PROOF ↗
+            </a>
 
-    function byId(id) {
-      return document.getElementById(id);
+            <a id="supportLink" class="support-link"
+               href="https://t.me/forexbooklibrarysupport"
+               target="_blank" rel="noopener">
+                Need help? Contact FXBOOKSTORE Support
+            </a>
+
+            <div class="payment-security">
+                FXBOOKSTORE • Payment verification required
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+
+<div class="modal" id="adminLoginModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2>Admin Login</h2>
+            <button class="close-btn"
+                onclick="closeModal('adminLoginModal')">×</button>
+        </div>
+
+        <label class="form-label">Email</label>
+        <input class="form-input" id="adminEmail"
+               type="email" placeholder="Admin email">
+
+        <label class="form-label">Password</label>
+        <input class="form-input" id="adminPassword"
+               type="password" placeholder="Password">
+
+        <button class="primary-btn" onclick="adminLogin()">LOGIN</button>
+        <p class="status-message" id="loginStatus"></p>
+    </div>
+</div>
+
+<!-- EDIT BOOK MODAL -->
+
+<div class="modal" id="editBookModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2>Edit Book</h2>
+            <button class="close-btn"
+                onclick="closeModal('editBookModal')">×</button>
+        </div>
+
+        <input type="hidden" id="editBookId">
+
+        <label class="form-label">Book title</label>
+        <input class="form-input" id="editBookTitle">
+
+        <label class="form-label">Price (ETB)</label>
+        <input class="form-input" id="editBookPrice" type="number" min="0">
+
+        <label class="form-label">Category</label>
+        <select class="form-input" id="editBookCategory">
+            <option>ICT / SMC</option>
+            <option>Price Action</option>
+            <option>Psychology</option>
+            <option>Liquidity</option>
+            <option>Amharic</option>
+            <option>Other</option>
+        </select>
+
+        <label class="form-label">Description</label>
+        <textarea class="form-input" id="editBookDescription" rows="3"></textarea>
+
+        <label class="form-label">Replace cover (optional)</label>
+        <input class="form-input" id="editBookImage"
+               type="file" accept="image/*">
+
+        <button class="primary-btn" onclick="saveBookEdit()">SAVE CHANGES</button>
+        <p class="status-message" id="editBookStatus"></p>
+    </div>
+</div>
+
+<!-- EDIT BANNER MODAL -->
+
+<div class="modal" id="editBannerModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2>Edit Banner</h2>
+            <button class="close-btn"
+                onclick="closeModal('editBannerModal')">×</button>
+        </div>
+
+        <input type="hidden" id="editBannerId">
+
+        <label class="form-label">Banner title</label>
+        <input class="form-input" id="editBannerTitle">
+
+        <label class="form-label">Destination link</label>
+        <input class="form-input" id="editBannerLink"
+               placeholder="https://...">
+
+        <label class="form-label">Replace image (optional)</label>
+        <input class="form-input" id="editBannerImage"
+               type="file" accept="image/*">
+
+        <button class="primary-btn" onclick="saveBannerEdit()">SAVE CHANGES</button>
+        <p class="status-message" id="editBannerStatus"></p>
+    </div>
+</div>
+
+<!-- ADMIN PANEL -->
+
+<section class="admin-panel" id="adminPanel">
+
+    <div class="modal-header">
+        <h2 style="color:var(--gold);">FXBOOKSTORE ADMIN</h2>
+        <button class="header-btn" onclick="adminLogout()">LOGOUT</button>
+    </div>
+
+    <div class="admin-tabs">
+        <button onclick="showAdminTab('booksAdmin')">BOOKS</button>
+        <button onclick="showAdminTab('bannersAdmin')">BANNERS</button>
+        <button onclick="showAdminTab('paymentsAdmin')">PAYMENTS</button>
+    </div>
+
+    <div class="admin-section active" id="booksAdmin">
+        <h3>Upload New Book</h3>
+
+        <label class="form-label">Book title</label>
+        <input class="form-input" id="newBookTitle">
+
+        <label class="form-label">Price (ETB)</label>
+        <input class="form-input" id="newBookPrice" type="number" min="0">
+
+        <label class="form-label">Category</label>
+        <select class="form-input" id="newBookCategory">
+            <option>ICT / SMC</option>
+            <option>Price Action</option>
+            <option>Psychology</option>
+            <option>Liquidity</option>
+            <option>Amharic</option>
+            <option>Other</option>
+        </select>
+
+        <label class="form-label">Description</label>
+        <textarea class="form-input" id="newBookDescription" rows="3"></textarea>
+
+        <label class="form-label">Book cover image</label>
+        <input class="form-input" id="newBookImage"
+               type="file" accept="image/*">
+
+        <button class="primary-btn" onclick="addBook()">UPLOAD BOOK</button>
+        <p class="status-message" id="bookStatus"></p>
+
+        <h3 style="margin-top:25px;">Manage Books</h3>
+        <div id="adminBooksList"></div>
+    </div>
+
+    <div class="admin-section" id="bannersAdmin">
+        <h3>Upload Banner</h3>
+
+        <label class="form-label">Banner title</label>
+        <input class="form-input" id="newBannerTitle">
+
+        <label class="form-label">Banner image</label>
+        <input class="form-input" id="newBannerImage"
+               type="file" accept="image/*">
+
+        <label class="form-label">Destination link</label>
+        <input class="form-input" id="newBannerLink"
+               placeholder="https://...">
+
+        <button class="primary-btn" onclick="addBanner()">UPLOAD BANNER</button>
+        <p class="status-message" id="bannerStatus"></p>
+
+        <h3 style="margin-top:25px;">Manage Banners</h3>
+        <div id="adminBannersList"></div>
+    </div>
+
+    <div class="admin-section" id="paymentsAdmin">
+        <h3>Payment Settings</h3>
+
+        <label class="form-label">TeleBirr account number</label>
+        <input class="form-input" id="settingTelebirr">
+
+        <label class="form-label">CBE account number</label>
+        <input class="form-input" id="settingCBE">
+
+        <label class="form-label">Payment proof Telegram link</label>
+        <input class="form-input" id="settingProof"
+               placeholder="https://t.me/fxbookstorepaymentproof">
+
+        <label class="form-label">Support Telegram username</label>
+        <input class="form-input" id="settingSupport"
+               placeholder="@forexbooklibrarysupport">
+
+        <label class="form-label">Telegram channel link</label>
+        <input class="form-input" id="settingChannel"
+               placeholder="https://t.me/fxbookstore">
+
+        <button class="primary-btn" onclick="saveSettings()">
+            SAVE PAYMENT SETTINGS
+        </button>
+
+        <p class="status-message" id="settingsStatus"></p>
+    </div>
+
+</section>
+
+<footer>
+    <div class="logo">FX<span>BOOKSTORE</span></div>
+    <p>Forex knowledge. Better trading decisions.</p>
+
+    <div class="social-links">
+        <a href="https://t.me/fxbookstore" target="_blank">TELEGRAM CHANNEL</a>
+        <a href="https://t.me/fxbookstorechat" target="_blank">TELEGRAM GROUP</a>
+        <a href="https://youtube.com/@fxbookstore" target="_blank">YOUTUBE</a>
+        <a href="https://www.tiktok.com/@fxbookstore" target="_blank">TIKTOK</a>
+    </div>
+
+    <p>© 2026 FXBOOKSTORE. All rights reserved. @B_BEK27</p>
+</footer>
+
+<script>
+
+/* SUPABASE CONFIG */
+
+const URL_DB = "https://mhgckebonepjcijlzyao.supabase.co";
+const KEY = "sb_publishable_D-iA1Y-_GpaZKWRjn3XvwQ_fC4D29Kp";
+const BUCKET = "fxbookstore-images";
+
+const db = window.supabase.createClient(URL_DB, KEY);
+
+let books = [];
+let banners = [];
+
+let settings = {
+    telebirr_number:"",
+    cbe_number:"",
+    support_telegram:"@forexbooklibrarysupport",
+    telegram_channel:"https://t.me/fxbookstore",
+    payment_proof:"@forexbooklibrarysupport"
+};
+
+/* HELPERS */
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[c]);
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove("active");
+}
+
+function openModal(id) {
+    document.getElementById(id).classList.add("active");
+}
+
+function showStatus(id,message) {
+    document.getElementById(id).textContent = message;
+}
+
+function telegramURL(value) {
+    let v = String(value || "").trim();
+
+    if (v.startsWith("@")) {
+        v = "https://t.me/" + v.substring(1);
+    } else if (!/^https?:\/\//i.test(v)) {
+        v = "https://t.me/" + v.replace(/^\/+/, "");
     }
 
-    function cleanText(value) {
-      return String(value ?? "").trim();
+    try {
+        const u = new URL(v);
+        if (u.protocol === "https:" && u.hostname === "t.me") {
+            return u.href;
+        }
+    } catch(e) {}
+
+    return "";
+}
+
+/* IMPROVED COPY FUNCTION */
+
+async function copyText(id,messageId) {
+    const value = document.getElementById(id).textContent.trim();
+    const message = document.getElementById(messageId);
+
+    if (!value || value === "Not configured") {
+        message.textContent = "Account number is not configured.";
+        return;
     }
 
-    function formatPrice(value) {
-      const price = Number(value);
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(value);
+        } else {
+            const temp = document.createElement("textarea");
+            temp.value = value;
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
 
-      if (!Number.isFinite(price)) {
-        return "Price on request";
-      }
+            const success = document.execCommand("copy");
+            temp.remove();
 
-      return "ETB " + price.toLocaleString("en-ET", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-    }
-
-    function bookTitle(book) {
-      return cleanText(book.title) || "Untitled Book";
-    }
-
-    function bookCategory(book) {
-      return cleanText(book.category) || "General";
-    }
-
-    function bookPrice(book) {
-      const value = Number(book.price);
-
-      return Number.isFinite(value) && value >= 0
-        ? value
-        : 0;
-    }
-
-    function safeHttpURL(value) {
-      try {
-        const url = new URL(String(value), window.location.href);
-
-        if (url.protocol === "https:" || url.protocol === "http:") {
-          return url.href;
+            if (!success) throw new Error("Copy failed");
         }
 
-        return "";
-      } catch (error) {
-        return "";
-      }
+        message.textContent = "✓ Account number copied!";
+    } catch(e) {
+        message.textContent = "Please copy the number manually.";
     }
 
-    /* ================= BOOK IMAGE URLS ================= */
+    setTimeout(() => {
+        message.textContent = "";
+    },3000);
+}
 
-    function getBookImageURL(book) {
-      const raw = cleanText(book.image_url);
+/* STORAGE IMAGE UPLOAD */
 
-      if (!raw) {
-        return "";
-      }
+async function uploadImage(file,folder) {
 
-      if (/^https?:\/\//i.test(raw)) {
-        return safeHttpURL(raw);
-      }
+    if (!file) throw new Error("Select an image.");
 
-      const normalized = raw.replace(/^\/+/, "");
-
-      if (normalized.startsWith(STORAGE_BUCKET + "/")) {
-        const objectPath = normalized.substring(
-          STORAGE_BUCKET.length + 1
-        );
-
-        const encodedPath = objectPath.split("/")
-          .map(function (part) {
-            return encodeURIComponent(part);
-          })
-          .join("/");
-
-        return SUPABASE_URL +
-          "/storage/v1/object/public/" +
-          STORAGE_BUCKET + "/" + encodedPath;
-      }
-
-      return safeHttpURL(
-        GITHUB_BASE +
-        normalized.split("/")
-          .map(function (part) {
-            return encodeURIComponent(part);
-          })
-          .join("/")
-      );
+    if (!file.type.startsWith("image/")) {
+        throw new Error("Invalid image file.");
     }
 
-    function createPlaceholder(title) {
-      const wrapper = document.createElement("div");
-      wrapper.className = "cover-placeholder";
-
-      const icon = document.createElement("div");
-      icon.className = "icon";
-      icon.textContent = "📘";
-
-      const name = document.createElement("strong");
-      name.textContent = title;
-
-      const brand = document.createElement("small");
-      brand.textContent = "FXBOOKSTORE";
-
-      wrapper.appendChild(icon);
-      wrapper.appendChild(name);
-      wrapper.appendChild(brand);
-
-      return wrapper;
+    if (file.size > 5 * 1024 * 1024) {
+        throw new Error("Image must be below 5 MB.");
     }
 
-    function createBookCover(book) {
-      const cover = document.createElement("div");
-      cover.className = "book-cover";
+    const extension = file.name.split(".").pop().toLowerCase();
 
-      const title = bookTitle(book);
-      const url = getBookImageURL(book);
-
-      if (!url) {
-        cover.appendChild(createPlaceholder(title));
-        return cover;
-      }
-
-      const image = document.createElement("img");
-
-      image.src = url;
-      image.alt = title + " cover";
-      image.loading = "lazy";
-      image.decoding = "async";
-
-      image.addEventListener("error", function () {
-        image.remove();
-
-        if (!cover.querySelector(".cover-placeholder")) {
-          cover.appendChild(createPlaceholder(title));
-        }
-      }, { once: true });
-
-      cover.appendChild(image);
-
-      return cover;
+    if (!["jpg","jpeg","png","webp","gif"].includes(extension)) {
+        throw new Error("Unsupported image format.");
     }
 
-    /* ================= BOOK CARDS ================= */
+    const name = folder + "/" + Date.now() + "-" +
+        Math.random().toString(36).slice(2) + "." + extension;
 
-    function createBookCard(book) {
-      const card = document.createElement("article");
-      card.className = "book-card";
+    const {error} = await db.storage
+        .from(BUCKET)
+        .upload(name,file,{
+            cacheControl:"3600",
+            upsert:false
+        });
 
-      const info = document.createElement("div");
-      info.className = "book-info";
+    if (error) throw error;
 
-      const category = document.createElement("div");
-      category.className = "book-category";
-      category.textContent = bookCategory(book);
+    const {data} = db.storage.from(BUCKET).getPublicUrl(name);
 
-      const title = document.createElement("h3");
-      title.className = "book-title";
-      title.textContent = bookTitle(book);
+    return data.publicUrl;
+}
 
-      const description = document.createElement("div");
-      description.className = "book-description";
-      description.textContent =
-        cleanText(book.description) ||
-        "Explore this book in our trading library.";
+/* LOAD BOOKS */
 
-      const price = document.createElement("div");
-      price.className = "book-price";
-      price.textContent = formatPrice(book.price);
+async function loadBooks() {
 
-      const actions = document.createElement("div");
-      actions.className = "book-actions";
+    const {data,error} = await db
+        .from("books")
+        .select("*")
+        .eq("is_active",true)
+        .order("created_at",{ascending:false});
 
-      const buyButton = document.createElement("button");
-      buyButton.type = "button";
-      buyButton.className = "buy-button";
-      buyButton.textContent = "Buy Now";
-
-      buyButton.addEventListener("click", function () {
-        buyBook(book.id);
-      });
-
-      const addButton = document.createElement("button");
-      addButton.type = "button";
-      addButton.className = "add-button";
-      addButton.textContent = "Add to Cart";
-
-      addButton.addEventListener("click", function () {
-        addToCart(book.id);
-      });
-
-      actions.appendChild(buyButton);
-      actions.appendChild(addButton);
-
-      info.appendChild(category);
-      info.appendChild(title);
-      info.appendChild(description);
-      info.appendChild(price);
-      info.appendChild(actions);
-
-      card.appendChild(createBookCover(book));
-      card.appendChild(info);
-
-      return card;
+    if (error) {
+        console.error(error);
+        document.getElementById("booksGrid").innerHTML =
+            '<p class="empty-message">Unable to load books. Check database permissions.</p>';
+        return;
     }
 
-    /* ================= SEARCH AND CATEGORIES ================= */
+    books = data || [];
+    renderBooks();
+}
 
-    function getFilteredBooks() {
-      const search = cleanText(byId("searchInput").value)
-        .toLowerCase();
+function renderBooks() {
 
-      const sort = byId("sortSelect").value;
+    const grid = document.getElementById("booksGrid");
+    const search = document.getElementById("searchInput").value.toLowerCase();
+    const category = document.getElementById("categoryFilter").value;
 
-      let books = allBooks.filter(function (book) {
+    const filtered = books.filter(book => {
         const matchesSearch =
-          bookTitle(book).toLowerCase().includes(search) ||
-          bookCategory(book).toLowerCase().includes(search) ||
-          cleanText(book.description).toLowerCase().includes(search);
+            String(book.title || "").toLowerCase().includes(search);
 
         const matchesCategory =
-          activeCategory === "all" ||
-          bookCategory(book).toLowerCase() ===
-            activeCategory.toLowerCase();
+            !category || book.category === category;
 
         return matchesSearch && matchesCategory;
-      });
+    });
 
-      if (sort === "title") {
-        books.sort(function (a, b) {
-          return bookTitle(a).localeCompare(bookTitle(b));
-        });
-      } else if (sort === "price-low") {
-        books.sort(function (a, b) {
-          return bookPrice(a) - bookPrice(b);
-        });
-      } else if (sort === "price-high") {
-        books.sort(function (a, b) {
-          return bookPrice(b) - bookPrice(a);
-        });
-      } else {
-        books.sort(function (a, b) {
-          return new Date(b.created_at || 0) -
-            new Date(a.created_at || 0);
-        });
-      }
-
-      return books;
-    }
-
-    function renderBooks() {
-      const grid = byId("bookGrid");
-      const status = byId("statusMessage");
-      const books = getFilteredBooks();
-
-      grid.replaceChildren();
-
-      byId("resultLine").textContent =
-        books.length + " book" +
-        (books.length === 1 ? "" : "s") + " found";
-
-      if (books.length === 0) {
-        status.style.display = "block";
-        status.className = "message-box";
-
-        status.textContent = allBooks.length === 0
-          ? "No active books found. Check your admin panel and make sure your books are marked active."
-          : "No books match your search. Try another title or category.";
-
+    if (!filtered.length) {
+        grid.innerHTML = '<p class="empty-message">No books found.</p>';
         return;
-      }
-
-      status.style.display = "none";
-
-      const fragment = document.createDocumentFragment();
-
-      books.forEach(function (book) {
-        fragment.appendChild(createBookCard(book));
-      });
-
-      grid.appendChild(fragment);
     }
 
-    function createCategoryButton(label, value) {
-      const button = document.createElement("button");
+    grid.innerHTML = filtered.map(book => {
 
-      button.type = "button";
-      button.className = "category-button";
-      button.textContent = label;
-      button.dataset.category = value;
+        const title = escapeHTML(book.title);
+        const image = escapeHTML(book.image_url || "");
 
-      if (activeCategory.toLowerCase() === value.toLowerCase()) {
-        button.classList.add("active");
-      }
+        return `
+        <article class="book-card">
+            <div class="book-cover">
+                ${
+                    image
+                    ? `
+                    <img src="${image}" alt="${title}" loading="lazy"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                    <div class="book-placeholder" style="display:none;">📚<span>${title}</span></div>
+                    `
+                    : `<div class="book-placeholder">📚<span>${title}</span></div>`
+                }
+            </div>
 
-      button.addEventListener("click", function () {
-        activeCategory = value;
+            <div class="book-info">
+                <h3>${title}</h3>
+                <div class="book-category">${escapeHTML(book.category || "Forex")}</div>
+                <div class="book-price">ETB ${Number(book.price || 0).toFixed(2)}</div>
+                <button class="buy-btn" onclick="openPayment('${escapeHTML(book.id)}')">
+                    BUY NOW
+                </button>
+            </div>
+        </article>`;
+    }).join("");
+}
 
-        byId("categories")
-          .querySelectorAll(".category-button")
-          .forEach(function (item) {
-            item.classList.toggle(
-              "active",
-              item.dataset.category.toLowerCase() ===
-                activeCategory.toLowerCase()
-            );
-          });
+/* LOAD BANNERS */
 
-        renderBooks();
-      });
+async function loadBanners() {
 
-      return button;
-    }
+    const {data,error} = await db
+        .from("banners")
+        .select("*")
+        .eq("is_active",true)
+        .order("created_at",{ascending:false});
 
-    function renderCategories() {
-      const container = byId("categories");
-      container.replaceChildren();
-
-      container.appendChild(
-        createCategoryButton("All Books", "all")
-      );
-
-      const categories = Array.from(
-        new Set(allBooks.map(bookCategory))
-      ).sort(function (a, b) {
-        return a.localeCompare(b);
-      });
-
-      categories.forEach(function (category) {
-        container.appendChild(
-          createCategoryButton(category, category)
-        );
-      });
-    }
-
-    /* ================= CART ================= */
-
-    function findBook(bookId) {
-      return allBooks.find(function (book) {
-        return String(book.id) === String(bookId);
-      });
-    }
-
-    function saveCart() {
-      try {
-        localStorage.setItem(
-          "fxbookstore_cart",
-          JSON.stringify(cart)
-        );
-      } catch (error) {
-        console.warn("Could not save cart locally.");
-      }
-    }
-
-    function loadCart() {
-      try {
-        const saved = localStorage.getItem("fxbookstore_cart");
-
-        if (saved) {
-          const parsed = JSON.parse(saved);
-
-          if (Array.isArray(parsed)) {
-            cart = parsed.filter(function (item) {
-              return item &&
-                item.id !== undefined &&
-                typeof item.title === "string" &&
-                Number.isFinite(Number(item.price));
-            }).map(function (item) {
-              return {
-                id: item.id,
-                title: item.title,
-                price: Number(item.price),
-                quantity: Math.max(1, Number(item.quantity) || 1)
-              };
-            });
-          }
-        }
-      } catch (error) {
-        cart = [];
-      }
-
-      renderCart();
-    }
-
-    function addToCart(bookId) {
-      const book = findBook(bookId);
-
-      if (!book) {
+    if (error) {
+        console.error(error);
         return;
-      }
-
-      const existing = cart.find(function (item) {
-        return String(item.id) === String(bookId);
-      });
-
-      if (existing) {
-        existing.quantity += 1;
-      } else {
-        cart.push({
-          id: book.id,
-          title: bookTitle(book),
-          price: bookPrice(book),
-          quantity: 1
-        });
-      }
-
-      saveCart();
-      renderCart();
-
-      alert(bookTitle(book) + " added to your cart.");
     }
 
-    function removeFromCart(bookId) {
-      cart = cart.filter(function (item) {
-        return String(item.id) !== String(bookId);
-      });
+    banners = data || [];
+    renderBanners();
+}
 
-      saveCart();
-      renderCart();
-    }
+function renderBanners() {
 
-    function renderCart() {
-      const list = byId("cartList");
-      list.replaceChildren();
+    const container = document.getElementById("bannerContainer");
 
-      const count = cart.reduce(function (sum, item) {
-        return sum + item.quantity;
-      }, 0);
+    container.innerHTML = banners.map(banner => {
 
-      const total = cart.reduce(function (sum, item) {
-        return sum + item.price * item.quantity;
-      }, 0);
+        const image = escapeHTML(banner.image_url || "");
+        const link = banner.link_url || "";
+        const validLink = /^https?:\/\//i.test(link);
 
-      byId("cartCount").textContent = String(count);
-      byId("cartTotal").textContent = formatPrice(total);
+        return `
+        <div class="banner-card">
+            ${
+                validLink ? `<a href="${escapeHTML(link)}" target="_blank" rel="noopener">` : ""
+            }
+            <img src="${image}" alt="${escapeHTML(banner.title || "Banner")}"
+                 onerror="this.style.display='none'">
+            ${validLink ? "</a>" : ""}
+        </div>`;
+    }).join("");
+}
 
-      if (cart.length === 0) {
-        const empty = document.createElement("li");
-        empty.className = "message-box";
-        empty.textContent = "Your cart is empty.";
-        list.appendChild(empty);
+/* PAYMENT SETTINGS */
+
+async function loadSettings() {
+
+    const {data,error} = await db
+        .from("store_settings")
+        .select("setting_key,setting_value");
+
+    if (error) {
+        console.error(error);
         return;
-      }
-
-      cart.forEach(function (item) {
-        const row = document.createElement("li");
-        row.className = "cart-item";
-
-        const details = document.createElement("div");
-
-        const title = document.createElement("div");
-        title.className = "cart-item-title";
-        title.textContent = item.title + " × " + item.quantity;
-
-        const price = document.createElement("div");
-        price.className = "cart-item-price";
-        price.textContent = formatPrice(
-          item.price * item.quantity
-        );
-
-        details.appendChild(title);
-        details.appendChild(price);
-
-        const remove = document.createElement("button");
-        remove.type = "button";
-        remove.className = "remove-button";
-        remove.textContent = "Remove";
-
-        remove.addEventListener("click", function () {
-          removeFromCart(item.id);
-        });
-
-        row.appendChild(details);
-        row.appendChild(remove);
-        list.appendChild(row);
-      });
     }
 
-    function openCart() {
-      byId("cartModal").classList.add("open");
+    (data || []).forEach(row => {
+        settings[row.setting_key] = row.setting_value;
+    });
+
+    document.getElementById("telebirrNumber").textContent =
+        settings.telebirr_number || "Not configured";
+
+    document.getElementById("cbeNumber").textContent =
+        settings.cbe_number || "Not configured";
+
+    const proof = telegramURL(settings.payment_proof) ||
+        "https://t.me/fxbookstorepaymentproof";
+
+    const support = telegramURL(settings.support_telegram) ||
+        "https://t.me/forexbooklibrarysupport";
+
+    document.getElementById("proofLink").href = proof;
+    document.getElementById("supportLink").href = support;
+
+    if (document.getElementById("adminPanel").classList.contains("active")) {
+        fillAdminSettings();
     }
-
-    function closeCart() {
-      byId("cartModal").classList.remove("open");
-    }
-
-    /* ================= PAYMENT ================= */
-
-    function getTelebirrNumber() {
-      return cleanText(storeSettings.telebirr_number) ||
-        TELEBIRR_DEFAULT;
-    }
-
-    function getCBEAccount() {
-      return cleanText(storeSettings.cbe_account) ||
-        CBE_DEFAULT;
-    }
-
-    function showPaymentModal(books) {
-      if (!Array.isArray(books) || books.length === 0) {
-        alert("Please select a book before continuing.");
-        return;
-      }
-
-      currentPaymentBooks = books.map(function (book) {
-        return {
-          id: book.id,
-          title: bookTitle(book),
-          price: bookPrice(book),
-          quantity: Math.max(1, Number(book.quantity) || 1)
-        };
-      });
-
-      const total = currentPaymentBooks.reduce(function (sum, item) {
-        return sum + item.price * item.quantity;
-      }, 0);
-
-      const details = byId("selectedBookDetails");
-      details.replaceChildren();
-
-      const heading = document.createElement("strong");
-      heading.textContent = currentPaymentBooks.length === 1
-        ? currentPaymentBooks[0].title
-        : currentPaymentBooks.length + " different books";
-
-      const amount = document.createElement("span");
-      amount.textContent = "Total: " + formatPrice(total);
-
-      const list = document.createElement("p");
-      list.style.marginBottom = "0";
-      list.style.fontSize = "12px";
-      list.style.color = "#aaa";
-
-      list.textContent = currentPaymentBooks.map(function (item) {
-        return item.title + " × " + item.quantity;
-      }).join(", ");
-
-      details.appendChild(heading);
-      details.appendChild(amount);
-      details.appendChild(list);
-
-      byId("modalTelebirr").textContent = getTelebirrNumber();
-      byId("modalCBE").textContent = getCBEAccount();
-
-      /*
-       * Open the requested support account.
-       * Customers can attach their payment screenshot in Telegram.
-       */
-      byId("sendProofButton").href = TELEGRAM_SUPPORT;
-
-      byId("paymentModal").classList.add("open");
-    }
-
-    function buyBook(bookId) {
-      const book = findBook(bookId);
-
-      if (!book) {
-        alert("This book could not be found. Please refresh the page.");
-        return;
-      }
-
-      closeCart();
-
-      showPaymentModal([{
-        id: book.id,
-        title: bookTitle(book),
-        price: bookPrice(book),
-        quantity: 1
-      }]);
-    }
-
-    async function copyAccount(elementId, buttonId) {
-      const text = byId(elementId).textContent.trim();
-      const button = byId(buttonId);
-      const originalText = button.textContent;
-
-      try {
-        await navigator.clipboard.writeText(text);
-
-        button.textContent = "Copied ✓";
-
-        setTimeout(function () {
-          button.textContent = originalText;
-        }, 1500);
-      } catch (error) {
-        window.prompt("Copy this account number:", text);
-      }
-    }
-
-    /* ================= SUPABASE DATA ================= */
-
-    async function loadBooks() {
-      const result = await supabaseClient
-        .from("books")
-        .select(
-          "id,title,price,image_url,category,description,is_active,created_at"
-        )
-        .eq("is_active", true)
-        .order("created_at", { ascending: false })
-        .limit(MAX_BOOKS);
-
-      if (result.error) {
-        throw result.error;
-      }
-
-      allBooks = Array.isArray(result.data)
-        ? result.data
-        : [];
-
-      byId("bookCount").textContent = String(allBooks.length);
-
-      renderCategories();
-      renderBooks();
-    }
-
-    async function loadSettings() {
-      try {
-        const result = await supabaseClient
-          .from("store_settings")
-          .select("setting_key,setting_value");
-
-        if (result.error) {
-          console.warn("Store settings:", result.error.message);
-          return;
-        }
-
-        (result.data || []).forEach(function (row) {
-          storeSettings[row.setting_key] = row.setting_value;
-        });
-      } catch (error) {
-        console.warn("Could not load store settings.");
-      }
-    }
-
-    async function loadBanners() {
-      try {
-        const result = await supabaseClient
-          .from("banners")
-          .select("id,title,image_url,link_url,is_active,created_at")
-          .eq("is_active", true)
-          .order("created_at", { ascending: false })
-          .limit(5);
-
-        if (result.error) {
-          console.warn("Banners:", result.error.message);
-          return;
-        }
-
-        const container = byId("bannerSection");
-        container.replaceChildren();
-
-        (result.data || []).forEach(function (banner) {
-          const imageURL = safeHttpURL(banner.image_url || "");
-
-          if (!imageURL) {
-            return;
-          }
-
-          const wrapper = document.createElement("div");
-          wrapper.className = "banner";
-
-          const image = document.createElement("img");
-          image.src = imageURL;
-          image.alt = cleanText(banner.title) || "Store banner";
-          image.loading = "lazy";
-
-          image.addEventListener("error", function () {
-            wrapper.remove();
-          }, { once: true });
-
-          const linkURL = safeHttpURL(banner.link_url || "");
-
-          if (linkURL) {
-            const link = document.createElement("a");
-            link.href = linkURL;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.appendChild(image);
-            wrapper.appendChild(link);
-          } else {
-            wrapper.appendChild(image);
-          }
-
-          if (cleanText(banner.title)) {
-            const title = document.createElement("div");
-            title.className = "banner-title";
-            title.textContent = banner.title;
-            wrapper.appendChild(title);
-          }
-
-          wrapper.style.display = "block";
-          container.appendChild(wrapper);
-        });
-      } catch (error) {
-        console.warn("Could not load banners.");
-      }
-    }
-
-    /* ================= INITIALIZATION ================= */
-
-    function bindEvents() {
-      byId("currentYear").textContent =
-        String(new Date().getFullYear());
-
-      byId("searchInput").addEventListener("input", renderBooks);
-      byId("sortSelect").addEventListener("change", renderBooks);
-
-      byId("openCartButton").addEventListener("click", openCart);
-      byId("closeCartButton").addEventListener("click", closeCart);
-
-      byId("continueShoppingButton").addEventListener(
-        "click",
-        closeCart
-      );
-
-      byId("closePaymentButton").addEventListener(
-        "click",
-        closePaymentModal
-      );
-
-      byId("closePaymentButtonBottom").addEventListener(
-        "click",
-        closePaymentModal
-      );
-
-      byId("copyTelebirr").addEventListener("click", function () {
-        copyAccount("modalTelebirr", "copyTelebirr");
-      });
-
-      byId("copyCBE").addEventListener("click", function () {
-        copyAccount("modalCBE", "copyCBE");
-      });
-
-      byId("cartCheckoutButton").addEventListener("click", function () {
-        if (cart.length === 0) {
-          alert("Your cart is empty.");
-          return;
-        }
-
-        const items = cart.map(function (item) {
-          return {
-            id: item.id,
-            title: item.title,
-            price: item.price,
-            quantity: item.quantity
-          };
-        });
-
-        showPaymentModal(items);
-        closeCart();
-      });
-
-      byId("paymentModal").addEventListener("click", function (event) {
-        if (event.target === byId("paymentModal")) {
-          closePaymentModal();
-        }
-      });
-
-      byId("cartModal").addEventListener("click", function (event) {
-        if (event.target === byId("cartModal")) {
-          closeCart();
-        }
-      });
-
-      document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-          closeCart();
-          closePaymentModal();
-        }
-      });
-    }
-
-    function closePaymentModal() {
-      byId("paymentModal").classList.remove("open");
-    }
-
-    async function initializeStore() {
-      byId("currentYear").textContent =
-        String(new Date().getFullYear());
-
-      bindEvents();
-      loadCart();
-
-      try {
-        if (
-          !window.supabase ||
-          typeof window.supabase.createClient !== "function"
-        ) {
-          throw new Error(
-            "Supabase library did not load. Check your internet connection."
-          );
-        }
-
-        supabaseClient = window.supabase.createClient(
-          SUPABASE_URL,
-          SUPABASE_KEY
-        );
-
-        await Promise.all([
-          loadBooks(),
-          loadSettings(),
-          loadBanners()
-        ]);
-
-        if (allBooks.length === 0) {
-          byId("statusMessage").style.display = "block";
-          byId("statusMessage").textContent =
-            "No active books found. Check the admin panel and make sure your books are marked active.";
-        }
-      } catch (error) {
-        console.error("FXBOOKSTORE error:", error);
-
-        byId("statusMessage").style.display = "block";
-        byId("statusMessage").className = "message-box error";
-        byId("statusMessage").textContent =
-          "The bookstore could not load. Check your internet connection and Supabase settings, then reload the page.";
-      }
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener(
-        "DOMContentLoaded",
-        initializeStore
-      );
+}
+
+/* UPDATED PAYMENT MODAL */
+
+function openPayment(bookId) {
+
+    const book = books.find(b => String(b.id) === String(bookId));
+    const info = document.getElementById("paymentBookInfo");
+
+    if (book) {
+        info.style.display = "flex";
+
+        const image = book.image_url
+            ? `<img src="${escapeHTML(book.image_url)}" alt="Book cover"
+                 onerror="this.style.display='none'">`
+            : `<div class="payment-icon" style="margin:0;width:65px;height:85px;border-radius:6px;">📚</div>`;
+
+        info.innerHTML = `
+            ${image}
+            <div class="payment-product-info">
+                <small>YOUR SELECTED BOOK</small>
+                <h3>${escapeHTML(book.title)}</h3>
+                <strong>ETB ${Number(book.price || 0).toFixed(2)}</strong>
+            </div>
+        `;
     } else {
-      initializeStore();
+        info.style.display = "none";
     }
-  </script>
+
+    document.getElementById("telebirrNumber").textContent =
+        settings.telebirr_number || "Not configured";
+
+    document.getElementById("cbeNumber").textContent =
+        settings.cbe_number || "Not configured";
+
+    document.getElementById("telebirrCopyMessage").textContent = "";
+    document.getElementById("cbeCopyMessage").textContent = "";
+
+    document.querySelectorAll(".pay-details").forEach(el => {
+        el.classList.remove("show");
+    });
+
+    document.querySelectorAll(".pay-method").forEach(el => {
+        el.classList.remove("selected");
+    });
+
+    openModal("paymentModal");
+}
+
+/* PAYMENT METHOD ACCORDION */
+
+function togglePayment(detailsId,methodId) {
+
+    const details = document.getElementById(detailsId);
+    const method = document.getElementById(methodId);
+    const wasOpen = details.classList.contains("show");
+
+    document.querySelectorAll(".pay-details").forEach(el => {
+        el.classList.remove("show");
+    });
+
+    document.querySelectorAll(".pay-method").forEach(el => {
+        el.classList.remove("selected");
+    });
+
+    if (!wasOpen) {
+        details.classList.add("show");
+        method.classList.add("selected");
+    }
+}
+
+/* ADMIN LOGIN */
+
+function openAdminLogin() {
+    openModal("adminLoginModal");
+}
+
+async function adminLogin() {
+
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    if (!email || !password) {
+        showStatus("loginStatus","Enter your email and password.");
+        return;
+    }
+
+    showStatus("loginStatus","Checking login...");
+
+    const {data,error} = await db.auth.signInWithPassword({
+        email,password
+    });
+
+    if (error) {
+        showStatus("loginStatus",error.message);
+        return;
+    }
+
+    const {data:admin,error:adminError} = await db
+        .from("store_admins")
+        .select("user_id")
+        .eq("user_id",data.user.id)
+        .maybeSingle();
+
+    if (adminError || !admin) {
+        await db.auth.signOut();
+        showStatus("loginStatus","This account is not authorized.");
+        return;
+    }
+
+    closeModal("adminLoginModal");
+
+    document.getElementById("adminPanel").classList.add("active");
+
+    await loadAdminData();
+
+    document.getElementById("adminPanel").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+async function adminLogout() {
+    await db.auth.signOut();
+    document.getElementById("adminPanel").classList.remove("active");
+}
+
+/* ADMIN TABS */
+
+function showAdminTab(id) {
+
+    document.querySelectorAll(".admin-section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+/* ADMIN DATA */
+
+async function loadAdminData() {
+    await loadAdminBooks();
+    await loadAdminBanners();
+    await loadSettings();
+}
+
+async function loadAdminBooks() {
+
+    const {data,error} = await db
+        .from("books")
+        .select("*")
+        .order("created_at",{ascending:false});
+
+    if (error) {
+        console.error(error);
+        return;
+    }
+
+    document.getElementById("adminBooksList").innerHTML =
+        (data || []).map(book => `
+
+        <div class="admin-item">
+
+            <img class="admin-image"
+                 src="${escapeHTML(book.image_url || "")}"
+                 onerror="this.style.visibility='hidden'">
+
+            <div class="admin-item-info">
+                <strong>${escapeHTML(book.title)}</strong>
+                <br>ETB ${Number(book.price || 0).toFixed(2)}
+                <br>${book.is_active ? "Active" : "Hidden"}
+            </div>
+
+            <div class="admin-actions">
+                <button class="edit-btn"
+                    onclick="openEditBook('${escapeHTML(book.id)}')">EDIT</button>
+
+                <button class="delete-btn"
+                    onclick="deleteBook('${escapeHTML(book.id)}')">DELETE</button>
+            </div>
+        </div>
+
+        `).join("") || "<p>No books uploaded.</p>";
+}
+
+async function loadAdminBanners() {
+
+    const {data,error} = await db
+        .from("banners")
+        .select("*")
+        .order("created_at",{ascending:false});
+
+    if (error) {
+        console.error(error);
+        return;
+    }
+
+    document.getElementById("adminBannersList").innerHTML =
+        (data || []).map(banner => `
+
+        <div class="admin-item">
+
+            <img class="admin-image"
+                 src="${escapeHTML(banner.image_url || "")}"
+                 onerror="this.style.visibility='hidden'">
+
+            <div class="admin-item-info">
+                <strong>${escapeHTML(banner.title || "Banner")}</strong>
+            </div>
+
+            <div class="admin-actions">
+                <button class="edit-btn"
+                    onclick="openEditBanner('${escapeHTML(banner.id)}')">EDIT</button>
+
+                <button class="delete-btn"
+                    onclick="deleteBanner('${escapeHTML(banner.id)}')">DELETE</button>
+            </div>
+        </div>
+
+        `).join("") || "<p>No banners uploaded.</p>";
+}
+
+/* ADD BOOK */
+
+async function addBook() {
+
+    try {
+
+        const title = document.getElementById("newBookTitle").value.trim();
+        const price = Number(document.getElementById("newBookPrice").value);
+        const category = document.getElementById("newBookCategory").value;
+        const description = document.getElementById("newBookDescription").value.trim();
+        const file = document.getElementById("newBookImage").files[0];
+
+        if (!title || !Number.isFinite(price) || price < 0) {
+            throw new Error("Enter a valid title and price.");
+        }
+
+        if (!file) throw new Error("Select a cover image.");
+
+        showStatus("bookStatus","Uploading image...");
+
+        const imageUrl = await uploadImage(file,"books");
+
+        const {error} = await db.from("books").insert([{
+            title,
+            price,
+            category,
+            description,
+            image_url:imageUrl,
+            is_active:true
+        }]);
+
+        if (error) throw error;
+
+        showStatus("bookStatus","Book uploaded successfully.");
+
+        document.getElementById("newBookTitle").value = "";
+        document.getElementById("newBookPrice").value = "";
+        document.getElementById("newBookDescription").value = "";
+        document.getElementById("newBookImage").value = "";
+
+        await loadBooks();
+        await loadAdminBooks();
+
+    } catch(error) {
+        showStatus("bookStatus","Error: " + error.message);
+    }
+}
+
+/* EDIT BOOK */
+
+async function openEditBook(id) {
+
+    const {data,error} = await db
+        .from("books")
+        .select("*")
+        .eq("id",id)
+        .single();
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
+    document.getElementById("editBookId").value = data.id;
+    document.getElementById("editBookTitle").value = data.title || "";
+    document.getElementById("editBookPrice").value = data.price || "";
+    document.getElementById("editBookCategory").value = data.category || "Other";
+    document.getElementById("editBookDescription").value = data.description || "";
+    document.getElementById("editBookImage").value = "";
+
+    showStatus("editBookStatus","");
+    openModal("editBookModal");
+}
+
+async function saveBookEdit() {
+
+    try {
+
+        const id = document.getElementById("editBookId").value;
+        const title = document.getElementById("editBookTitle").value.trim();
+        const price = Number(document.getElementById("editBookPrice").value);
+        const category = document.getElementById("editBookCategory").value;
+        const description = document.getElementById("editBookDescription").value.trim();
+        const file = document.getElementById("editBookImage").files[0];
+
+        if (!title || !Number.isFinite(price) || price < 0) {
+            throw new Error("Enter a valid title and price.");
+        }
+
+        showStatus("editBookStatus","Saving changes...");
+
+        const updates = {title,price,category,description};
+
+        if (file) {
+            updates.image_url = await uploadImage(file,"books");
+        }
+
+        const {error} = await db
+            .from("books")
+            .update(updates)
+            .eq("id",id);
+
+        if (error) throw error;
+
+        showStatus("editBookStatus","Book updated successfully.");
+
+        await loadBooks();
+        await loadAdminBooks();
+
+        setTimeout(() => closeModal("editBookModal"),700);
+
+    } catch(error) {
+        showStatus("editBookStatus","Error: " + error.message);
+    }
+}
+
+/* DELETE BOOK */
+
+async function deleteBook(id) {
+
+    if (!confirm("Delete this book?")) return;
+
+    const {error} = await db
+        .from("books")
+        .delete()
+        .eq("id",id);
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
+    await loadBooks();
+    await loadAdminBooks();
+}
+
+/* ADD BANNER */
+
+async function addBanner() {
+
+    try {
+
+        const title = document.getElementById("newBannerTitle").value.trim();
+        const file = document.getElementById("newBannerImage").files[0];
+        const link = document.getElementById("newBannerLink").value.trim();
+
+        if (!file) throw new Error("Select a banner image.");
+
+        if (link && !/^https?:\/\//i.test(link)) {
+            throw new Error("Enter a valid destination URL.");
+        }
+
+        showStatus("bannerStatus","Uploading banner...");
+
+        const imageUrl = await uploadImage(file,"banners");
+
+        const {error} = await db.from("banners").insert([{
+            title,
+            image_url:imageUrl,
+            link_url:link || null,
+            is_active:true
+        }]);
+
+        if (error) throw error;
+
+        showStatus("bannerStatus","Banner uploaded successfully.");
+
+        document.getElementById("newBannerTitle").value = "";
+        document.getElementById("newBannerImage").value = "";
+        document.getElementById("newBannerLink").value = "";
+
+        await loadBanners();
+        await loadAdminBanners();
+
+    } catch(error) {
+        showStatus("bannerStatus","Error: " + error.message);
+    }
+}
+
+/* EDIT BANNER */
+
+async function openEditBanner(id) {
+
+    const {data,error} = await db
+        .from("banners")
+        .select("*")
+        .eq("id",id)
+        .single();
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
+    document.getElementById("editBannerId").value = data.id;
+    document.getElementById("editBannerTitle").value = data.title || "";
+    document.getElementById("editBannerLink").value = data.link_url || "";
+    document.getElementById("editBannerImage").value = "";
+
+    showStatus("editBannerStatus","");
+    openModal("editBannerModal");
+}
+
+async function saveBannerEdit() {
+
+    try {
+
+        const id = document.getElementById("editBannerId").value;
+        const title = document.getElementById("editBannerTitle").value.trim();
+        const link = document.getElementById("editBannerLink").value.trim();
+        const file = document.getElementById("editBannerImage").files[0];
+
+        if (link && !/^https?:\/\//i.test(link)) {
+            throw new Error("Enter a valid destination URL.");
+        }
+
+        showStatus("editBannerStatus","Saving changes...");
+
+        const updates = {
+            title,
+            link_url:link || null
+        };
+
+        if (file) {
+            updates.image_url = await uploadImage(file,"banners");
+        }
+
+        const {error} = await db
+            .from("banners")
+            .update(updates)
+            .eq("id",id);
+
+        if (error) throw error;
+
+        showStatus("editBannerStatus","Banner updated successfully.");
+
+        await loadBanners();
+        await loadAdminBanners();
+
+        setTimeout(() => closeModal("editBannerModal"),700);
+
+    } catch(error) {
+        showStatus("editBannerStatus","Error: " + error.message);
+    }
+}
+
+/* DELETE BANNER */
+
+async function deleteBanner(id) {
+
+    if (!confirm("Delete this banner?")) return;
+
+    const {error} = await db
+        .from("banners")
+        .delete()
+        .eq("id",id);
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
+    await loadBanners();
+    await loadAdminBanners();
+}
+
+/* ADMIN SETTINGS */
+
+function fillAdminSettings() {
+
+    document.getElementById("settingTelebirr").value =
+        settings.telebirr_number || "";
+
+    document.getElementById("settingCBE").value =
+        settings.cbe_number || "";
+
+    document.getElementById("settingProof").value =
+        settings.payment_proof || "https://t.me/fxbookstorepaymentproof";
+
+    document.getElementById("settingSupport").value =
+        settings.support_telegram || "@forexbooklibrarysupport";
+
+    document.getElementById("settingChannel").value =
+        settings.telegram_channel || "https://t.me/fxbookstore";
+}
+
+async function saveSettings() {
+
+    try {
+
+        const values = {
+            telebirr_number:
+                document.getElementById("settingTelebirr").value.trim(),
+
+            cbe_number:
+                document.getElementById("settingCBE").value.trim(),
+
+            payment_proof:
+                document.getElementById("settingProof").value.trim(),
+
+            support_telegram:
+                document.getElementById("settingSupport").value.trim(),
+
+            telegram_channel:
+                document.getElementById("settingChannel").value.trim()
+        };
+
+        if (!telegramURL(values.support_telegram)) {
+            throw new Error("Enter a valid support Telegram username or link.");
+        }
+
+        if (!telegramURL(values.payment_proof)) {
+            throw new Error("Enter a valid payment proof Telegram link.");
+        }
+
+        if (!telegramURL(values.telegram_channel)) {
+            throw new Error("Enter a valid Telegram channel link.");
+        }
+
+        showStatus("settingsStatus","Saving settings...");
+
+        for (const [key,value] of Object.entries(values)) {
+
+            const {error} = await db
+                .from("store_settings")
+                .upsert({
+                    setting_key:key,
+                    setting_value:value
+                },{
+                    onConflict:"setting_key"
+                });
+
+            if (error) throw error;
+        }
+
+        showStatus("settingsStatus","Settings saved successfully.");
+        await loadSettings();
+
+    } catch(error) {
+        showStatus("settingsStatus","Error: " + error.message);
+    }
+}
+
+/* INITIALIZE */
+
+async function initializeWebsite() {
+
+    await Promise.all([
+        loadBooks(),
+        loadBanners(),
+        loadSettings()
+    ]);
+}
+
+initializeWebsite();
+
+</script>
+
 </body>
 </html>
